@@ -826,6 +826,37 @@ ces épisodes, est nulle dans tout scénario gaussien et ne peut pas être
 chiffrée par \eqref{eq:klgauss} ; il faudrait une référence non gaussienne
 pour la chiffrer.
 
+\paragraph{L'entropie est-elle conservée en crise ?} La
+figure~\ref{fig:scale} suggère que, dans les grands épisodes, la hausse de
+l'échelle est presque égale à celle de $\JJ$. Par la
+proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=\Delta h(p)$ :
+les crises laisseraient donc presque inchangée l'entropie vraie des
+rendements, en transférant l'incertitude de l'échelle vers la structure
+plutôt qu'en l'augmentant. Nous avons testé cette régularité après l'avoir
+observée, sur les mêmes 999 tirages que les autres statistiques
+(tableau~\ref{tab:conservation}). Sur l'ensemble des épisodes, la pente de
+$\Delta\JJ$ sur $\Delta\sum_i\log\sigma_i$ vaut $0{,}78$ sur les actions et
+$0{,}80$ sur les secteurs. Elle se situe strictement entre les deux témoins :
+le témoin i.i.d.\ donne $1{,}31$ et $1{,}40$, car des jours extrêmes isolés
+gonflent le déficit de forme et l'entropie baisse ; le témoin CCC-FHS donne
+$0{,}55$ et $0{,}57$, car une hausse régulière de la volatilité est proche d'un
+simple changement d'échelle et l'entropie monte. Les deux témoins sont rejetés
+sur les deux panels ($p\le0{,}004$), pour toute date de base de $0$ à $42$
+jours avant l'épisode, et avec une demi-vie de 120 jours ($p\le0{,}01$ sur 199
+tirages). Une estimation
+indépendante de $\Delta h(p)$ par les $k$ plus proches voisins, sur les dix
+plus grands épisodes de chaque panel, suit la valeur du calcul (corrélation
+$0{,}87$ et $0{,}78$) et donne $\Delta\JJ/\Delta\sum_i\log\sigma_i=0{,}78$ et
+$0{,}81$. Le résultat a des limites. Ce n'est pas une loi de conservation : la
+pente est inférieure à un, le témoin GARCH reproduit la variation moyenne
+d'entropie par épisode, le rapport sur les cinq plus grands épisodes ne s'en
+distingue que sur les secteurs ($p=0{,}03$), et avec une demi-vie de 30 jours
+la pente tombe à $0{,}62$, à l'intérieur du témoin GARCH. Entre régimes, où
+$\JJ$ monte d'un quart de l'échelle, il n'y a aucune conservation. Nous y
+lisons une régularité liée à la taille des épisodes : plus le choc d'échelle
+est grand, plus il se retrouve dans le couplage et les queues épaisses,
+au-delà de ce que produit le regroupement de la volatilité.
+
 % =========================================================================
 \section{Conclusion}
 \label{sec:conclusion}
@@ -851,7 +882,10 @@ fois plus en déformation, et les scénarios classiques paient jusqu'à $3{,}7$
 fois le minimum. Échelle et couplage se chiffrent dans la même unité : pour de
 petites pertes, un choc de corrélation coûte deux à sept fois moins de nats
 qu'un choc de volatilité, mais il bute sur un plafond, et le scénario le moins
-coûteux monte les deux presque à parts égales. Le scénario adverse 2025 de l'ABE coûte autant que 2008 ou
+coûteux monte les deux presque à parts égales. Dans les épisodes observés
+aussi, la hausse de l'échelle est en grande partie compensée par celle du
+couplage et des queues épaisses, plus que ne le produit le seul regroupement
+de la volatilité. Le scénario adverse 2025 de l'ABE coûte autant que 2008 ou
 2022. Deux prolongements sont naturels : un large panel d'actions
 individuelles sans biais de survie, et un témoin à corrélation dynamique estimé sur les
 seules périodes calmes, qui demanderait si le couplage de crise dépasse ce que
@@ -976,6 +1010,7 @@ seule volatilité.
 \end{doublespace}
 
 \input{../tables/tables_fr}
+\input{../tables/tab_conservation_fr}
 
 \begin{figure}[p]
 \centering

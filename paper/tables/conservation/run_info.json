@@ -1,0 +1,16 @@
+{
+  "when": "2026-11-29 04:17:51",
+  "python": "3.14.8",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "data_sha256": {
+    "sp500_prices.csv": "7952031298be02abafa1c284ca20f0b3bef98095e02ff05f179d4bd3747e705b",
+    "49_Industry_Portfolios_daily_CSV.zip": "9b368230566fbf636b64b7a766a74b9a94a15dda5bb9101ff141670526dc1a34"
+  },
+  "code_commit": "7e6c58f",
+  "n_runs": {
+    "runs_main.jsonl": 3998,
+    "runs_robust.jsonl": 2394
+  }
+}

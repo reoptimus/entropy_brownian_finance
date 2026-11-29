@@ -1,0 +1,34 @@
+\begin{table}[p]\centering\small
+\caption{Entropy conservation in crisis episodes}\label{tab:conservation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+& & Observed & \multicolumn{2}{c}{i.i.d.\ null} & \multicolumn{2}{c}{CCC-FHS null} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+& Panel & & mean [5\%, 95\%] & $p$ & mean [5\%, 95\%] & $p$ \\\midrule
+\multicolumn{7}{@{}l}{\emph{Main statistic (999 draws per null)}} \\
+Slope of $\Delta\JJ$ on $\Delta$scale, all episodes & S\&P & 0.78 & 1.31 [1.19, 1.43] & 0.001 & 0.55 [0.43, 0.67] & 0.004 \\
+ & FF49 & 0.80 & 1.40 [1.27, 1.52] & 0.001 & 0.57 [0.47, 0.69] & 0.001 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Sensitivity of the slope (999 draws; half-lives: 199)}} \\
+base 0 days before the episode & S\&P & 0.80 & 1.28 [1.08, 1.47] & 0.001 & 0.46 [0.34, 0.59] & 0.001 \\
+ & FF49 & 0.82 & 1.40 [1.22, 1.57] & 0.001 & 0.51 [0.40, 0.64] & 0.001 \\
+base 21 days before & S\&P & 0.75 & 1.30 [1.17, 1.42] & 0.001 & 0.51 [0.40, 0.62] & 0.003 \\
+ & FF49 & 0.80 & 1.41 [1.27, 1.54] & 0.001 & 0.56 [0.45, 0.68] & 0.001 \\
+base 42 days before & S\&P & 0.70 & 1.25 [1.09, 1.41] & 0.001 & 0.39 [0.28, 0.50] & 0.001 \\
+ & FF49 & 0.76 & 1.42 [1.25, 1.58] & 0.001 & 0.50 [0.38, 0.63] & 0.001 \\
+EWMA half-life 30 days & S\&P & 0.62 & 1.28 [1.16, 1.39] & 0.005 & 0.59 [0.48, 0.68] & 0.280 \\
+ & FF49 & 0.64 & 1.34 [1.23, 1.46] & 0.005 & 0.59 [0.50, 0.68] & 0.195 \\
+EWMA half-life 120 days & S\&P & 0.87 & 1.31 [1.18, 1.43] & 0.005 & 0.55 [0.43, 0.68] & 0.005 \\
+ & FF49 & 0.84 & 1.42 [1.29, 1.56] & 0.005 & 0.56 [0.44, 0.70] & 0.010 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Other statistics (999 draws)}} \\
+$\Delta\JJ/\Delta$scale, five largest episodes & S\&P & 0.82 & 1.57 [1.36, 1.80] & 0.001 & 0.72 [0.50, 0.98] & 0.221 \\
+ & FF49 & 0.96 & 1.69 [1.48, 1.87] & 0.001 & 0.73 [0.54, 0.93] & 0.028 \\
+$\Delta\JJ/\Delta$scale, stress minus calm & S\&P & 0.22 & 1.28 [1.11, 1.49] & 0.001 & 0.21 [0.12, 0.34] & 0.403 \\
+ & FF49 & 0.27 & 1.38 [1.21, 1.55] & 0.001 & 0.25 [0.16, 0.35] & 0.328 \\
+Mean $\Delta h(p)$ per episode (nats) & S\&P & 0.35 & $-$0.46 [$-$0.63, $-$0.30] & 0.001 & 0.29 [0.13, 0.45] & 0.750 \\
+ & FF49 & 1.48 & $-$1.47 [$-$2.06, $-$0.94] & 0.001 & 1.55 [1.06, 2.08] & 0.415 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{\linewidth}{\footnotesize By Proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=\Delta h(p)$: a slope or ratio of one means that the true entropy of returns is unchanged. Episodes as in Figure~\ref{fig:scale} (65 on stocks, 61 on industries); slope through the origin over all episodes. $p$: one-sided, in the direction of a value between the two nulls (below the i.i.d.\ null and above the CCC-FHS null for slopes and ratios, the reverse for $\Delta h$); minimum $0.001$ with 999 draws, $0.005$ with 199.}
+\end{table}

@@ -765,6 +765,33 @@ of $\JJ$ in these episodes, is zero in any Gaussian scenario and cannot be
 priced by \eqref{eq:klgauss}; a non-Gaussian reference would be needed to
 price it.
 
+\paragraph{Is entropy conserved in crises?} Figure~\ref{fig:scale} suggests
+that in large episodes the rise in scale is almost matched by the rise in
+$\JJ$. By Proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=
+\Delta h(p)$, so this would mean that crises leave the true entropy of returns
+nearly unchanged: they redistribute uncertainty from scale into structure
+rather than add to it. We tested this pattern after seeing it, on the same
+999 draws as the other statistics (Table~\ref{tab:conservation}). Over all
+episodes, the slope of $\Delta\JJ$ on $\Delta\sum_i\log\sigma_i$ is $0.78$ on
+stocks and $0.80$ on industries. It lies strictly between the two nulls: the
+i.i.d.\ null gives $1.31$ and $1.40$, because isolated extreme days inflate
+the shape deficit and entropy falls; the CCC-FHS null gives $0.55$ and
+$0.57$, because a smooth rise in volatility is close to a pure rescaling and
+entropy rises. Both nulls are rejected on both panels ($p\le0.004$), for any
+base date from $0$ to $42$ days before the episode, and with a 120-day
+half-life ($p\le0.01$ on 199 draws). An independent $k$-nearest-neighbour estimate of $\Delta h(p)$ on
+the ten largest episodes of each panel tracks the pipeline's value
+(correlation $0.87$ and $0.78$) and gives $\Delta\JJ/\Delta\sum_i\log
+\sigma_i=0.78$ and $0.81$. The result has limits. It is not a conservation
+law: the slope is below one, the GARCH null reproduces the mean entropy
+change per episode, the ratio over the five largest episodes is
+distinguishable from it on industries only ($p=0.03$), and with a 30-day
+half-life the slope falls to $0.62$, inside the GARCH null. Across regimes,
+where $\JJ$ rises by a quarter of scale, there is no conservation at all.
+We read it as a regularity of the size of episodes: the larger the shock to
+scale, the more of it ends up in coupling and fat tails, beyond what
+volatility clustering produces.
+
 % =========================================================================
 \section{Conclusion}
 \label{sec:conclusion}
@@ -788,7 +815,9 @@ scenario; uniform dilation costs $N$ times more in deformation, and classical
 scenarios pay up to $3.7$ times the minimum. Scale and coupling are priced
 in the same unit: for small losses a correlation shock is two to seven times
 cheaper per nat than a volatility shock, but it hits a ceiling, and the
-cheapest scenario raises both almost one for one. The EBA 2025 adverse scenario
+cheapest scenario raises both almost one for one. In observed episodes, too,
+the rise in scale is largely matched by a rise in coupling and fat tails, more
+than volatility clustering alone produces. The EBA 2025 adverse scenario
 costs as much as 2008 or 2022. Two extensions are natural: a
 broad survivorship-free panel of individual stocks, and a dynamic-correlation
 null fitted to calm periods only, which would ask whether crisis coupling
@@ -908,6 +937,7 @@ $(y-f_1)^2-[(y-f_2)^2-(f_1-f_2)^2]$, with $f_1$ the volatility-only forecast.
 
 % ------------------------------------------------------------- tables
 \input{tables/tables}
+\input{tables/tab_conservation}
 
 % ------------------------------------------------------------- figures
 \begin{figure}[p]
