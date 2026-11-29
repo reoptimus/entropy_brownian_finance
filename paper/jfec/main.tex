@@ -788,9 +788,22 @@ change per episode, the ratio over the five largest episodes is
 distinguishable from it on industries only ($p=0.03$), and with a 30-day
 half-life the slope falls to $0.62$, inside the GARCH null. Across regimes,
 where $\JJ$ rises by a quarter of scale, there is no conservation at all.
-We read it as a regularity of the size of episodes: the larger the shock to
-scale, the more of it ends up in coupling and fat tails, beyond what
-volatility clustering produces.
+A pilot with 20 draws per null points to the mechanism. We remove the market
+factor each day with trailing estimates only (betas on the equal-weight
+market excluding the asset, over the previous 252 days) and re-measure the
+same episodes on the residuals. The slope falls to $0.52$ on stocks and
+$0.49$ on industries ($0.61$ and $0.50$ when the trailing first principal
+component is removed instead), against $0.54$ and $0.43$ under the GARCH null
+treated the same way and $1.05$ under the i.i.d.\ null. On stocks, the
+excess over volatility clustering is therefore a common-factor effect: one
+shock hits every asset, so volatility and coupling rise together. On
+industries a small excess survives, in the upper part of the GARCH range,
+consistent with contagion between sector clusters beyond a single factor;
+twenty draws cannot settle it. In both panels the residual coupling still
+rises more than under the GARCH null, but not enough to carry the slope. We
+read the whole as a regularity of the size of episodes, carried mainly by
+the market factor: the larger the shock to scale, the more of it ends up in
+coupling and fat tails, beyond what volatility clustering produces.
 
 % =========================================================================
 \section{Conclusion}
