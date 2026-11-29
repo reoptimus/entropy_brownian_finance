@@ -31,3 +31,4 @@ paper/jfec/**/*.blg
 paper/jfec/**/*.toc
 paper/jfec/**/*.ent
 paper/tables/conservation_run/
+paper/tables/factor_run/

@@ -852,10 +852,25 @@ pente est inférieure à un, le témoin GARCH reproduit la variation moyenne
 d'entropie par épisode, le rapport sur les cinq plus grands épisodes ne s'en
 distingue que sur les secteurs ($p=0{,}03$), et avec une demi-vie de 30 jours
 la pente tombe à $0{,}62$, à l'intérieur du témoin GARCH. Entre régimes, où
-$\JJ$ monte d'un quart de l'échelle, il n'y a aucune conservation. Nous y
-lisons une régularité liée à la taille des épisodes : plus le choc d'échelle
-est grand, plus il se retrouve dans le couplage et les queues épaisses,
-au-delà de ce que produit le regroupement de la volatilité.
+$\JJ$ monte d'un quart de l'échelle, il n'y a aucune conservation. Un essai
+pilote à 20 tirages par témoin indique le mécanisme. Nous retirons chaque jour
+le facteur de marché à partir des seules estimations passées (bêtas sur le
+marché équipondéré hors de l'actif, sur les 252 jours précédents) et
+remesurons les mêmes épisodes sur les résidus. La pente tombe à $0{,}52$ sur
+les actions et $0{,}49$ sur les secteurs ($0{,}61$ et $0{,}50$ si l'on retire
+plutôt la première composante principale passée), contre $0{,}54$ et $0{,}43$
+sous le témoin GARCH traité de la même façon et $1{,}05$ sous le témoin i.i.d.
+Sur les actions, l'excès par rapport au regroupement de la volatilité est donc
+un effet de facteur commun : un même choc touche tous les actifs, si bien que
+volatilité et couplage montent ensemble. Sur les secteurs, un léger excès
+subsiste, dans le haut de la plage du témoin GARCH, ce qui est compatible avec
+une contagion entre groupes de secteurs au-delà d'un facteur unique ; vingt
+tirages ne permettent pas de trancher. Dans les deux panels, le couplage
+résiduel monte encore plus que sous le témoin GARCH, mais pas assez pour
+porter la pente. Nous y lisons une régularité liée à la taille des épisodes,
+portée surtout par le facteur de marché : plus le choc d'échelle est grand,
+plus il se retrouve dans le couplage et les queues épaisses, au-delà de ce que
+produit le regroupement de la volatilité.
 
 % =========================================================================
 \section{Conclusion}
