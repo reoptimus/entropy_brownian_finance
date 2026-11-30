@@ -145,7 +145,10 @@ comparison with calendar-year fixed effects; the gap shrinks by about
 both panels. The second null also sharpens the interpretation elsewhere: the claim
 that crises are dominated by dependence passes the i.i.d.\ null but not the
 GARCH one, so it reflects volatility clustering rather than correlation
-dynamics.
+dynamics. Crises also redistribute uncertainty more than they add to it: within
+episodes $\JJ$ absorbs about four fifths of the rise in scale, more than
+volatility clustering produces, mostly through the market factor, and this
+is the direction the cheapest stress scenario takes.
 
 A Monte Carlo study shows why both nulls are needed. When volatility follows a
 GARCH process with constant correlation, the i.i.d.\ null rejects in up to
@@ -544,6 +547,7 @@ no slower than under the i.i.d.\ null (median \qEpHalfLifeSpObs\ days against
 not from slower absorption of each shock.
 
 \subsection{Crisis composition}
+\label{sec:composition}
 
 We split the rise of $\JJ$ within each episode exactly into dependence,
 skewness and tail terms. Skewness almost never dominates. Dependence
@@ -557,6 +561,48 @@ and the decomposition attributes the episode to dependence even though the
 correlation is constant. Composition therefore does not separate real crises
 from volatility clusters; the regime gap of section~\ref{sec:results}, which
 compares correlation levels rather than episode budgets, does.
+
+\paragraph{Is entropy conserved in crises?} In large episodes the rise in
+scale is almost matched by the rise in $\JJ$ (Figure~\ref{fig:scale},
+section~\ref{sec:scalestruct}). By Proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=
+\Delta h(p)$, so this would mean that crises leave the true entropy of returns
+nearly unchanged: they redistribute uncertainty from scale into structure
+rather than add to it. In plain terms, a crisis makes returns louder but more
+constrained: volatilities rise, and so does the part of the uncertainty that
+assets share. We tested this pattern after seeing it, on the same
+999 draws as the other statistics (Table~\ref{tab:conservation}). Over all
+episodes, the slope of $\Delta\JJ$ on $\Delta\sum_i\log\sigma_i$ is $0.78$ on
+stocks and $0.80$ on industries. It lies strictly between the two nulls: the
+i.i.d.\ null gives $1.31$ and $1.40$, because isolated extreme days inflate
+the shape deficit and entropy falls; the CCC-FHS null gives $0.55$ and
+$0.57$, because a smooth rise in volatility is close to a pure rescaling and
+entropy rises. Both nulls are rejected on both panels ($p\le0.004$), for any
+base date from $0$ to $42$ days before the episode, and with a 120-day
+half-life ($p\le0.01$ on 199 draws). An independent $k$-nearest-neighbour estimate of $\Delta h(p)$ on
+the ten largest episodes of each panel tracks the pipeline's value
+(correlation $0.87$ and $0.78$) and gives $\Delta\JJ/\Delta\sum_i\log
+\sigma_i=0.78$ and $0.81$. The result has limits. It is not a conservation
+law: the slope is below one, the GARCH null reproduces the mean entropy
+change per episode, the ratio over the five largest episodes is
+distinguishable from it on industries only ($p=0.03$), and with a 30-day
+half-life the slope falls to $0.62$, inside the GARCH null. Across regimes,
+where $\JJ$ rises by a quarter of scale, there is no conservation at all.
+A pilot with 20 draws per null points to the mechanism. We remove the market
+factor each day with trailing estimates only (betas on the equal-weight
+market excluding the asset, over the previous 252 days) and re-measure the
+same episodes on the residuals. The slope falls to $0.52$ on stocks and
+$0.49$ on industries ($0.61$ and $0.50$ when the trailing first principal
+component is removed instead), against $0.54$ and $0.43$ under the GARCH null
+treated the same way and $1.05$ under the i.i.d.\ null. On stocks, the
+excess over volatility clustering is therefore a common-factor effect: one
+shock hits every asset, so volatility and coupling rise together. On
+industries a small excess survives, in the upper part of the GARCH range,
+consistent with contagion between sector clusters beyond a single factor;
+twenty draws cannot settle it. In both panels the residual coupling still
+rises more than under the GARCH null, but not enough to carry the slope. We
+read the whole as a regularity of the size of episodes, carried mainly by
+the market factor: the larger the shock to scale, the more of it ends up in
+coupling and fat tails, beyond what volatility clustering produces.
 
 \subsection{Forecasting}
 
@@ -684,6 +730,7 @@ against realised volatility increases, so we do not attach return periods to
 radii; the comparisons above are relative and do not depend on it.
 
 \subsection{Scale or structure: an exchange rate in nats}
+\label{sec:scalestruct}
 
 A supervisor who wants a given loss can raise volatilities, raise
 correlations, or both. Expected shortfall at a fixed mean is proportional to
@@ -765,45 +812,15 @@ of $\JJ$ in these episodes, is zero in any Gaussian scenario and cannot be
 priced by \eqref{eq:klgauss}; a non-Gaussian reference would be needed to
 price it.
 
-\paragraph{Is entropy conserved in crises?} Figure~\ref{fig:scale} suggests
-that in large episodes the rise in scale is almost matched by the rise in
-$\JJ$. By Proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=
-\Delta h(p)$, so this would mean that crises leave the true entropy of returns
-nearly unchanged: they redistribute uncertainty from scale into structure
-rather than add to it. We tested this pattern after seeing it, on the same
-999 draws as the other statistics (Table~\ref{tab:conservation}). Over all
-episodes, the slope of $\Delta\JJ$ on $\Delta\sum_i\log\sigma_i$ is $0.78$ on
-stocks and $0.80$ on industries. It lies strictly between the two nulls: the
-i.i.d.\ null gives $1.31$ and $1.40$, because isolated extreme days inflate
-the shape deficit and entropy falls; the CCC-FHS null gives $0.55$ and
-$0.57$, because a smooth rise in volatility is close to a pure rescaling and
-entropy rises. Both nulls are rejected on both panels ($p\le0.004$), for any
-base date from $0$ to $42$ days before the episode, and with a 120-day
-half-life ($p\le0.01$ on 199 draws). An independent $k$-nearest-neighbour estimate of $\Delta h(p)$ on
-the ten largest episodes of each panel tracks the pipeline's value
-(correlation $0.87$ and $0.78$) and gives $\Delta\JJ/\Delta\sum_i\log
-\sigma_i=0.78$ and $0.81$. The result has limits. It is not a conservation
-law: the slope is below one, the GARCH null reproduces the mean entropy
-change per episode, the ratio over the five largest episodes is
-distinguishable from it on industries only ($p=0.03$), and with a 30-day
-half-life the slope falls to $0.62$, inside the GARCH null. Across regimes,
-where $\JJ$ rises by a quarter of scale, there is no conservation at all.
-A pilot with 20 draws per null points to the mechanism. We remove the market
-factor each day with trailing estimates only (betas on the equal-weight
-market excluding the asset, over the previous 252 days) and re-measure the
-same episodes on the residuals. The slope falls to $0.52$ on stocks and
-$0.49$ on industries ($0.61$ and $0.50$ when the trailing first principal
-component is removed instead), against $0.54$ and $0.43$ under the GARCH null
-treated the same way and $1.05$ under the i.i.d.\ null. On stocks, the
-excess over volatility clustering is therefore a common-factor effect: one
-shock hits every asset, so volatility and coupling rise together. On
-industries a small excess survives, in the upper part of the GARCH range,
-consistent with contagion between sector clusters beyond a single factor;
-twenty draws cannot settle it. In both panels the residual coupling still
-rises more than under the GARCH null, but not enough to carry the slope. We
-read the whole as a regularity of the size of episodes, carried mainly by
-the market factor: the larger the shock to scale, the more of it ends up in
-coupling and fat tails, beyond what volatility clustering produces.
+Real crises and the cheapest scenario thus move the same way, and for the same
+reason. Section~\ref{sec:composition} shows that episodes raise scale and
+coupling almost one for one, and that the market factor carries most of this:
+one shock hits every asset, so volatilities and correlations rise together.
+The minimal lift does the same along the portfolio's beta, which for a
+diversified book is close to the market factor. A stress scenario that is
+both cheap and realistic should therefore shock volatilities and correlations
+together along the market factor, not volatilities alone.
+
 
 % =========================================================================
 \section{Conclusion}

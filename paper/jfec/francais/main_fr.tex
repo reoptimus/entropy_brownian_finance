@@ -150,7 +150,12 @@ l'écart diminue d'environ \gnSpFeShrink\ mais, pour les mesures brute et par
 rangs, dépasse encore les deux témoins sur les deux panels. Le second témoin
 précise aussi l'interprétation ailleurs : l'idée que les crises sont dominées par la
 dépendance passe le témoin i.i.d.\ mais pas le témoin GARCH ; elle reflète
-donc le regroupement de la volatilité, pas la dynamique des corrélations.
+donc le regroupement de la volatilité, pas la dynamique des corrélations. Les crises
+redistribuent aussi l'incertitude plus qu'elles ne l'augmentent : dans les
+épisodes, $\JJ$ absorbe environ les quatre cinquièmes de la hausse de
+l'échelle, plus que ne le produit le regroupement de la volatilité,
+surtout par le facteur de marché, et c'est la direction que prend le
+scénario de stress le moins coûteux.
 
 Une étude de Monte-Carlo montre pourquoi les deux témoins sont nécessaires.
 Quand la volatilité suit un GARCH à corrélation constante, le témoin i.i.d.\
@@ -588,6 +593,7 @@ vient de la succession de jours agités, non d'une absorption plus lente de
 chaque choc.
 
 \subsection{Composition des crises}
+\label{sec:composition}
 
 Nous décomposons exactement la hausse de $\JJ$ dans chaque épisode en termes
 de dépendance, d'asymétrie et de queues. L'asymétrie ne domine presque
@@ -602,6 +608,54 @@ décomposition attribue l'épisode à la dépendance alors même que la corréla
 est constante. La composition ne sépare donc pas les vraies crises des grappes
 de volatilité ; l'écart entre régimes de la section~\ref{sec:results}, qui
 compare des niveaux de corrélation plutôt que des budgets d'épisode, le fait.
+
+\paragraph{L'entropie est-elle conservée en crise ?} Dans les grands
+épisodes, la hausse de l'échelle est presque égale à celle de $\JJ$
+(figure~\ref{fig:scale}, section~\ref{sec:scalestruct}). Par la
+proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=\Delta h(p)$ :
+les crises laisseraient donc presque inchangée l'entropie vraie des
+rendements, en transférant l'incertitude de l'échelle vers la structure
+plutôt qu'en l'augmentant. Dit simplement, une crise rend les rendements plus
+bruyants mais plus contraints : les volatilités montent, et la part de
+l'incertitude que les actifs ont en commun aussi. Nous avons testé cette régularité après l'avoir
+observée, sur les mêmes 999 tirages que les autres statistiques
+(tableau~\ref{tab:conservation}). Sur l'ensemble des épisodes, la pente de
+$\Delta\JJ$ sur $\Delta\sum_i\log\sigma_i$ vaut $0{,}78$ sur les actions et
+$0{,}80$ sur les secteurs. Elle se situe strictement entre les deux témoins :
+le témoin i.i.d.\ donne $1{,}31$ et $1{,}40$, car des jours extrêmes isolés
+gonflent le déficit de forme et l'entropie baisse ; le témoin CCC-FHS donne
+$0{,}55$ et $0{,}57$, car une hausse régulière de la volatilité est proche d'un
+simple changement d'échelle et l'entropie monte. Les deux témoins sont rejetés
+sur les deux panels ($p\le0{,}004$), pour toute date de base de $0$ à $42$
+jours avant l'épisode, et avec une demi-vie de 120 jours ($p\le0{,}01$ sur 199
+tirages). Une estimation
+indépendante de $\Delta h(p)$ par les $k$ plus proches voisins, sur les dix
+plus grands épisodes de chaque panel, suit la valeur du calcul (corrélation
+$0{,}87$ et $0{,}78$) et donne $\Delta\JJ/\Delta\sum_i\log\sigma_i=0{,}78$ et
+$0{,}81$. Le résultat a des limites. Ce n'est pas une loi de conservation : la
+pente est inférieure à un, le témoin GARCH reproduit la variation moyenne
+d'entropie par épisode, le rapport sur les cinq plus grands épisodes ne s'en
+distingue que sur les secteurs ($p=0{,}03$), et avec une demi-vie de 30 jours
+la pente tombe à $0{,}62$, à l'intérieur du témoin GARCH. Entre régimes, où
+$\JJ$ monte d'un quart de l'échelle, il n'y a aucune conservation. Un essai
+pilote à 20 tirages par témoin indique le mécanisme. Nous retirons chaque jour
+le facteur de marché à partir des seules estimations passées (bêtas sur le
+marché équipondéré hors de l'actif, sur les 252 jours précédents) et
+remesurons les mêmes épisodes sur les résidus. La pente tombe à $0{,}52$ sur
+les actions et $0{,}49$ sur les secteurs ($0{,}61$ et $0{,}50$ si l'on retire
+plutôt la première composante principale passée), contre $0{,}54$ et $0{,}43$
+sous le témoin GARCH traité de la même façon et $1{,}05$ sous le témoin i.i.d.
+Sur les actions, l'excès par rapport au regroupement de la volatilité est donc
+un effet de facteur commun : un même choc touche tous les actifs, si bien que
+volatilité et couplage montent ensemble. Sur les secteurs, un léger excès
+subsiste, dans le haut de la plage du témoin GARCH, ce qui est compatible avec
+une contagion entre groupes de secteurs au-delà d'un facteur unique ; vingt
+tirages ne permettent pas de trancher. Dans les deux panels, le couplage
+résiduel monte encore plus que sous le témoin GARCH, mais pas assez pour
+porter la pente. Nous y lisons une régularité liée à la taille des épisodes,
+portée surtout par le facteur de marché : plus le choc d'échelle est grand,
+plus il se retrouve dans le couplage et les queues épaisses, au-delà de ce que
+produit le regroupement de la volatilité.
 
 \subsection{Prévision}
 
@@ -739,6 +793,7 @@ périodes de retour aux rayons. Les comparaisons ci-dessus sont relatives et
 n'en dépendent pas.
 
 \subsection{Échelle ou structure : un taux de change en nats}
+\label{sec:scalestruct}
 
 Un superviseur qui vise une perte donnée peut monter les volatilités, monter
 les corrélations, ou les deux. À moyenne fixée, l'expected shortfall est
@@ -826,51 +881,16 @@ ces épisodes, est nulle dans tout scénario gaussien et ne peut pas être
 chiffrée par \eqref{eq:klgauss} ; il faudrait une référence non gaussienne
 pour la chiffrer.
 
-\paragraph{L'entropie est-elle conservée en crise ?} La
-figure~\ref{fig:scale} suggère que, dans les grands épisodes, la hausse de
-l'échelle est presque égale à celle de $\JJ$. Par la
-proposition~\ref{prop:three}, $\Delta\sum_i\log\sigma_i-\Delta\JJ=\Delta h(p)$ :
-les crises laisseraient donc presque inchangée l'entropie vraie des
-rendements, en transférant l'incertitude de l'échelle vers la structure
-plutôt qu'en l'augmentant. Nous avons testé cette régularité après l'avoir
-observée, sur les mêmes 999 tirages que les autres statistiques
-(tableau~\ref{tab:conservation}). Sur l'ensemble des épisodes, la pente de
-$\Delta\JJ$ sur $\Delta\sum_i\log\sigma_i$ vaut $0{,}78$ sur les actions et
-$0{,}80$ sur les secteurs. Elle se situe strictement entre les deux témoins :
-le témoin i.i.d.\ donne $1{,}31$ et $1{,}40$, car des jours extrêmes isolés
-gonflent le déficit de forme et l'entropie baisse ; le témoin CCC-FHS donne
-$0{,}55$ et $0{,}57$, car une hausse régulière de la volatilité est proche d'un
-simple changement d'échelle et l'entropie monte. Les deux témoins sont rejetés
-sur les deux panels ($p\le0{,}004$), pour toute date de base de $0$ à $42$
-jours avant l'épisode, et avec une demi-vie de 120 jours ($p\le0{,}01$ sur 199
-tirages). Une estimation
-indépendante de $\Delta h(p)$ par les $k$ plus proches voisins, sur les dix
-plus grands épisodes de chaque panel, suit la valeur du calcul (corrélation
-$0{,}87$ et $0{,}78$) et donne $\Delta\JJ/\Delta\sum_i\log\sigma_i=0{,}78$ et
-$0{,}81$. Le résultat a des limites. Ce n'est pas une loi de conservation : la
-pente est inférieure à un, le témoin GARCH reproduit la variation moyenne
-d'entropie par épisode, le rapport sur les cinq plus grands épisodes ne s'en
-distingue que sur les secteurs ($p=0{,}03$), et avec une demi-vie de 30 jours
-la pente tombe à $0{,}62$, à l'intérieur du témoin GARCH. Entre régimes, où
-$\JJ$ monte d'un quart de l'échelle, il n'y a aucune conservation. Un essai
-pilote à 20 tirages par témoin indique le mécanisme. Nous retirons chaque jour
-le facteur de marché à partir des seules estimations passées (bêtas sur le
-marché équipondéré hors de l'actif, sur les 252 jours précédents) et
-remesurons les mêmes épisodes sur les résidus. La pente tombe à $0{,}52$ sur
-les actions et $0{,}49$ sur les secteurs ($0{,}61$ et $0{,}50$ si l'on retire
-plutôt la première composante principale passée), contre $0{,}54$ et $0{,}43$
-sous le témoin GARCH traité de la même façon et $1{,}05$ sous le témoin i.i.d.
-Sur les actions, l'excès par rapport au regroupement de la volatilité est donc
-un effet de facteur commun : un même choc touche tous les actifs, si bien que
-volatilité et couplage montent ensemble. Sur les secteurs, un léger excès
-subsiste, dans le haut de la plage du témoin GARCH, ce qui est compatible avec
-une contagion entre groupes de secteurs au-delà d'un facteur unique ; vingt
-tirages ne permettent pas de trancher. Dans les deux panels, le couplage
-résiduel monte encore plus que sous le témoin GARCH, mais pas assez pour
-porter la pente. Nous y lisons une régularité liée à la taille des épisodes,
-portée surtout par le facteur de marché : plus le choc d'échelle est grand,
-plus il se retrouve dans le couplage et les queues épaisses, au-delà de ce que
-produit le regroupement de la volatilité.
+Les crises réelles et le scénario le moins coûteux vont donc dans le même
+sens, et pour la même raison. La section~\ref{sec:composition} montre que les
+épisodes montent l'échelle et le couplage presque à parts égales, et que le
+facteur de marché en porte l'essentiel : un même choc touche tous les actifs,
+si bien que volatilités et corrélations montent ensemble. Le relèvement
+minimal fait de même le long du bêta du portefeuille, proche du facteur de
+marché pour un portefeuille diversifié. Un scénario de stress à la fois peu
+coûteux et réaliste doit donc choquer ensemble volatilités et corrélations le
+long du facteur de marché, et non les seules volatilités.
+
 
 % =========================================================================
 \section{Conclusion}
