@@ -1,4 +1,4 @@
-# Replication package — "Markets Couple under Stress: A Placebo-Tested Entropy Measure and the Plausibility of Stress Scenarios"
+# Replication package — "Severe, Plausible and Coherent: A Placebo-Tested Entropy Tool for Designing and Comparing Stress Scenarios"
 
 Sébastien Gallet, November 2026. Prepared for submission to the *Journal of Financial Econometrics* (JFEC).
 
