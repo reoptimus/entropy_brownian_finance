@@ -40,8 +40,8 @@
 % ------------------------------------------------------------- title page
 \begin{titlepage}
 \begin{center}
-{\Large\bfseries Markets Couple under Stress:\\[4pt]
-A Placebo-Tested Entropy Measure and the Plausibility of Stress Scenarios\par}
+{\Large\bfseries Severe, Plausible and Coherent:\\[4pt]
+A Placebo-Tested Entropy Tool for Designing and Comparing Stress Scenarios\par}
 \vspace{1.5cm}
 {\large Sébastien Gallet\par}
 \vspace{0.3cm}
@@ -66,20 +66,20 @@ Statistical Data Warehouse and the EBA 2025 stress-test scenario.\par
 % ------------------------------------------------------------- abstract
 \begin{doublespace}
 \begin{abstract}
-\noindent We build an entropy measure of market coupling and test it against
-two placebo nulls, one without dynamics and one that preserves GARCH
-volatility. On US stocks, US industries and euro-area markets, coupling passes
-both nulls and a within-year comparison: under stress, correlations couple
-and the effective number of independent risk sources falls. The same tests
-show that other crisis signatures of rolling entropy indicators, such as jumps
-and fattening tails, are estimation artefacts. We derive the estimator's
-finite-sample bias and the test's size and power, and price stress scenarios
-in nats, including the EBA 2025 adverse scenario.
+\noindent We propose an entropy tool to design stress scenarios and compare
+their plausibility on one scale, in nats. Placebo tests against an i.i.d.\
+null and a GARCH-preserving null separate real crisis features from
+artefacts: under stress correlations couple, and within episodes
+structure absorbs four fifths of the rise in volatility, mainly through the
+market factor. Hence a design rule, shock the common factor, as the cheapest
+scenario for a given loss is one-factor, and a scorecard of cost, efficiency
+and coherence. Classical scenarios pay up to 3.7 times the
+minimum; the EBA 2025 adverse scenario costs as much as 2008.
 \end{abstract}
 
 \vspace{0.5cm}
 \noindent\textbf{Keywords:} entropy; Kullback--Leibler divergence; total
-correlation; placebo test; systemic risk; stress testing.
+correlation; placebo test; stress testing; scenario design.
 
 \noindent\textbf{JEL classification:} C14, C58, G01, G17, G21.
 \end{doublespace}
@@ -90,6 +90,18 @@ correlation; placebo test; systemic risk; stress testing.
 % =========================================================================
 \section{Introduction}
 \label{sec:intro}
+
+Supervisors and risk managers must write market stress scenarios that are
+``severe but plausible'' \citep{bcbs2018}. Severity is measured in losses;
+plausibility is left to judgement. Two scenarios written by different
+committees, on different variables and horizons, cannot be compared, and
+nothing checks that a scenario moves volatilities, correlations and tails the
+way real crises do. This paper builds a tool for both tasks: a single scale on
+which the plausibility of any scenario is read, and a design rule with a
+coherence check drawn from what crises actually do to the joint law of
+returns. That evidence must first be established, because the entropy
+indicators on which it rests display crisis signatures that are partly
+estimation artefacts.
 
 Information theory offers an appealing vocabulary for financial stress. The
 Gaussian is the maximum-entropy law for a given mean and covariance, so any
@@ -102,7 +114,7 @@ correlation-concentration statistics such as the absorption ratio
 they jump at the onset, decay slowly, and coincide with fat tails and negative
 skewness.
 
-This paper asks which of these signatures are real, and gives a method to
+We first ask which of these signatures are real, and give a method to
 tell. The answer separates a robust core from estimation mechanics. Every entropy indicator is a convex,
 non-negative function of estimated moments. On fat-tailed data, an extreme day
 entering an estimation window raises such an index abruptly, and the index
@@ -150,38 +162,47 @@ episodes $\JJ$ absorbs about four fifths of the rise in scale, more than
 volatility clustering produces, mostly through the market factor, and this
 is the direction the cheapest stress scenario takes.
 
-A Monte Carlo study shows why both nulls are needed. When volatility follows a
-GARCH process with constant correlation, the i.i.d.\ null rejects in up to
-\mcIidWorst\ of samples at a nominal 5\% level, while the GARCH null keeps its
-size. When volatility switches between regimes, the GARCH null over-rejects.
-Each null is reliable where the other is not, and the joint rule (pass both)
-has the right size for 10 and 20 assets (at most \mcBothWorstSmallN) while
-keeping power against genuine correlation regimes. For 48 assets, the joint
-rule over-rejects with the plain sample correlation (\mcSampleMsvolBothFortyEight\
-under regime-switching volatility) but not with the Ledoit--Wolf estimator we
-use (at most \mcLwBothWorst, power \mcLwPow): shrinkage removes the bias that
-abrupt volatility regimes induce in large correlation matrices.
+A Monte Carlo study shows why both nulls are needed: the i.i.d.\ null
+over-rejects under GARCH volatility (up to \mcIidWorst\ at a nominal 5\%),
+the GARCH null under regime-switching volatility, and the joint rule (pass
+both) keeps its size (at most \mcBothWorstSmallN\ for 10 and 20 assets, and
+\mcLwBothWorst\ for 48 assets with the Ledoit--Wolf estimator we use) and
+power against genuine correlation regimes.
 
-\paragraph{Contributions.} First, a testing method for moment-based crisis
-indicators: calibrate them against placebo nulls, one of which preserves
-volatility dynamics when the claim concerns dependence, and require a result
-to pass both. We give
-the finite-sample bias of sample coupling under independence
-(Proposition~\ref{prop:bias}), which makes nats comparable across panels of
-different size, and the size and power of the test. Second, an empirical fact
-stated with the right standard of evidence: markets couple under stress beyond
-volatility, beyond estimation mechanics and beyond secular trends, on three
-markets. Coupling uses the whole correlation spectrum and passes both nulls
-where the absorption ratio fails. Third, an application to stress testing.
-Supervisors must design scenarios that are ``severe but plausible''
-\citep{bcbs2018}. Following \citet{breuer2009,breuer2013} and
-\citet{glasserman2014}, we measure plausibility by a divergence. We show that
-the cheapest covariance change achieving a given portfolio severity is
-rank-one along the portfolio's beta vector (Proposition~\ref{prop:lift}), so
-uniform volatility dilation, the usual default, costs $N$ times the minimum.
-Classical scenarios pay $1.5$ to $3.7$ times the minimal cost for their tail
-loss. The EBA 2025 adverse scenario costs $10.5$~nats, between 2008 and 2022
-as they actually happened.
+\paragraph{Contributions.} The main contribution is a tool for designing
+stress scenarios and comparing them, in three parts
+(section~\ref{sec:stress}). First, \emph{one scale}: any Gaussian scenario,
+whatever its variables or horizon, is priced in nats against its own
+reference law, and $\eta$ nats read as a shock of $\sqrt{2\eta}$ standard
+deviations on a single factor. Classical committee scenarios, the EBA 2025
+adverse scenario and observed years then sit on one axis
+(Table~\ref{tab:scorecard}). Second, \emph{a design rule}: the cheapest
+covariance change achieving a given portfolio severity is rank-one along the
+portfolio's beta vector (Proposition~\ref{prop:lift}), a shock to the common
+factor that raises volatilities and correlations together; uniform
+volatility dilation, the usual default, costs $N$ times the minimum in
+deformation. Third, \emph{a coherence check}: within crisis episodes the
+structural index rises by about $0.8$ nat per nat of scale, more than
+volatility clustering produces, and a scenario's own ratio, set against that
+band, says whether it is too disordered (volatility without coupling) or
+over-constrained. Classical scenarios pay $1.5$ to $3.7$ times the minimal
+cost for their tail loss; uniform dilation has a structure ratio of zero. The
+EBA 2025 adverse scenario costs $10.5$~nats, between 2008 and 2022 as they
+actually happened. We state what the tool does not cover
+(section~\ref{sec:limits}) and the research it opens
+(section~\ref{sec:conclusion}).
+
+Two results support the tool and matter on their own: a testing method for
+moment-based crisis indicators (calibrate them against placebo nulls, one of
+which preserves volatility dynamics, and require a result to pass both),
+with the finite-sample bias of sample coupling (Proposition~\ref{prop:bias})
+and the size and power of the test; and the empirical fact that markets
+couple under stress beyond volatility, estimation mechanics and secular
+trends, on three markets, where the absorption ratio fails. Following
+\citet{breuer2009,breuer2013} and \citet{glasserman2014}, we measure
+plausibility by a divergence; what is new is that the same divergence
+measures what crises do, so the design rule and the coherence band rest on
+tested evidence rather than judgement.
 
 \paragraph{Related literature.} Entropy has been used to bound pricing
 kernels \citep{stutzer1996,backus2014} and to measure predictability
@@ -213,8 +234,9 @@ Section~\ref{sec:framework} sets out the framework and
 section~\ref{sec:estimation} the estimators and their artefacts.
 Section~\ref{sec:inference} describes the nulls and their size and power.
 Section~\ref{sec:data} presents the data and section~\ref{sec:results} the
-results. Section~\ref{sec:stress} applies the divergence to stress scenarios.
-Section~\ref{sec:conclusion} concludes. Proofs are in
+results. Section~\ref{sec:stress} builds the scenario-design tool and states
+its limits. Section~\ref{sec:conclusion} concludes and proposes research
+axes. Proofs are in
 Appendix~\ref{app:proofs}; an online appendix contains the dynamic
 postulates, full tables, the severity ladder and a euro-area application.
 
@@ -625,12 +647,34 @@ estimating. The measures are primarily diagnostic, with a genuine but modest
 predictive content at horizons of one to four weeks.
 
 % =========================================================================
-\section{Application: pricing stress scenarios in nats}
+\section{A tool for stress-scenario design}
 \label{sec:stress}
 
 Supervisors write market scenarios that must be ``severe but plausible''. In
 practice severity is measured in losses and plausibility is left to judgement.
-The divergence of section~\ref{sec:framework} gives a common unit.
+The divergence of section~\ref{sec:framework} gives a common unit, and the
+results of section~\ref{sec:results} say how real crises spend it. The tool
+has four steps.
+\begin{enumerate}
+\item \emph{Price.} Express the scenario as a Gaussian law against a reference
+law (mean shift and covariance) and compute its cost $\eta$ in nats,
+equation~\eqref{eq:klgauss}; read it as $\sqrt{2\eta}$ standard deviations on
+one factor.
+\item \emph{Compare with the minimum.} Compute the cost of the cheapest
+scenario that produces the same portfolio loss, the minimal lift of
+Proposition~\ref{prop:lift}. The ratio of the two is the scenario's
+\emph{efficiency}: the share of its improbability that buys loss.
+\item \emph{Check coherence.} Split the covariance change into scale
+$\Delta\sum_i\log\sigma_i$ and structure $\Delta\JJ$
+(Proposition~\ref{prop:split}) and compare the scenario's \emph{structure
+ratio} $\Delta\JJ/\Delta\sum_i\log\sigma_i$ with the band observed in crisis
+episodes (section~\ref{sec:composition}).
+\item \emph{Place.} Set the cost beside the costs of observed years and of
+other scenarios on the same reference (Table~\ref{tab:scorecard}).
+\end{enumerate}
+The design rule follows from steps 2 and 3: start from a shock to the common
+factor, which is both the cheapest and the closest to history, and add
+idiosyncratic or sector detail on top.
 
 \subsection{The unit}
 
@@ -724,11 +768,6 @@ ten-year scenario costs $2.88$ and $0.71$~nats against $6.80$ under uniform
 dilation, moving towards the minimal lift ($0.41$). For a given severity,
 more dependence means a \emph{less} improbable scenario.
 
-A calibration of the radius $\eta$ on the market's own 21-day information flow
-is reported in the online appendix. It is too mild by a factor close to two
-against realised volatility increases, so we do not attach return periods to
-radii; the comparisons above are relative and do not depend on it.
-
 \subsection{Scale or structure: an exchange rate in nats}
 \label{sec:scalestruct}
 
@@ -821,37 +860,119 @@ diversified book is close to the market factor. A stress scenario that is
 both cheap and realistic should therefore shock volatilities and correlations
 together along the market factor, not volatilities alone.
 
+\subsection{One scale and a scorecard}
+\label{sec:scorecard}
+
+Table~\ref{tab:scorecard} applies the four steps to every scenario and
+observed year priced in this paper. Panel~A gives scenarios on the stock
+panel at a one-day horizon, panel~B the EBA scenario and observed years on
+the euro-area panel at a one-year horizon, and panel~C the benchmarks for the
+structure ratio.
+
+\emph{Cost.} Nats in panels~A and~B are measured against different
+references but read the same way, as standard deviations of each reference
+on one factor. The standard classical scenario ($4.5$ on the stock panel),
+the EBA 2025 adverse scenario ($4.6$ on the euro-area panel) and 2008 ($4.7$)
+are about equally improbable. The scale ranks improbability; it does not
+equate losses.
+
+\emph{Efficiency.} The classical scenarios spend $27$, $55$ and $68\%$ of
+their nats on the loss they produce, uniform dilation $5\%$. Of two
+scenarios with the same loss, the less efficient is the less plausible way of
+producing it.
+
+\emph{Coherence.} A Gaussian scenario has no shape term, so its structure
+ratio is $\Delta C/\Delta\sum_i\log\sigma_i$. In episodes $\JJ$ rises by
+$0.78$ and $0.80$ nat per nat of scale ($0.62$ to $0.87$ across
+specifications), of which coupling alone takes $0.29$ to $0.55$ in the
+largest episodes. Uniform dilation, at zero, is \emph{too disordered}: it
+raises the entropy of returns by $21.6$~nats where an average stock episode
+raises it by $0.35$. The minimal lift, at $0.92$, sits at the top of the band
+and raises entropy by $\log v=1.1$~nats: it puts into coupling what crises
+put into coupling and fat tails. The moderate classical scenario ($0.50$) is
+coherent but inefficient; the standard and severe ones ($1.04$, $0.95$)
+force correlations so high that entropy falls, at the edge of single
+episodes. Because the band is carried mainly by the market factor, passing
+the check shows that a scenario contains a realistic common-factor shock,
+not that crises obey a structural law. The EBA scenario cannot be checked:
+it is published as a mean shift, without stressed volatilities and
+correlations.
+
+\subsection{What the tool does not cover}
+\label{sec:limits}
+
+The tool is a plausibility filter, not a model of crises. (i)~\emph{Fat
+tails are not priced}: every cost uses a Gaussian reference, which overstates
+the cost of tail moves, while shape carries half of the rise of $\JJ$ in the
+largest episodes. (ii)~\emph{No calendar probabilities}: nats rank scenarios
+but do not convert into return periods; a calibration on the market's 21-day
+information flow (online appendix) is too mild by a factor close to two.
+(iii)~\emph{One period, linear books}: paths, options and other non-linear
+exposures are outside the minimal lift. (iv)~\emph{Market risk only}:
+credit, liquidity, funding, second-round and macroeconomic effects are not
+modelled; the tool scores the market leg of a scenario, not its
+consequences. (v)~\emph{The reference is a choice}: the EBA scenario costs
+$10.5$~nats against 2004--2024 and $8.4$ against 2008--2012, so costs
+compare directly only on a common reference, otherwise in standard
+deviations of each. (vi)~\emph{The coherence band is narrow evidence}: a
+regularity of episodes, not robust to a 30-day half-life, carried mostly by
+the market factor, with a 20-draw residual pilot, from two US panels (one of
+twenty surviving stocks) and no euro-area episodes. (vii)~\emph{No
+forecasting}: predictive content is modest at one to four weeks and nil at a
+quarter; the tool says whether a scenario is plausible, not whether it is
+coming.
 
 % =========================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
-Entropy gives a precise measure of how strongly markets couple and of how
-plausible a stress scenario is. Tested against a dynamics-free null, a
-volatility-preserving null and a within-year comparison, on US stocks,
-industries and euro-area markets, coupling holds up: under stress,
-correlations couple and the number of independent sources of risk falls. The
-joint test has correct size when volatility clusters or switches regimes,
-provided the correlation matrix is shrunk in large cross-sections. The same
-tests show what not to read into entropy indicators: a resampled world without
-dynamics reproduces their jumps, slow decays, fattening tails and the
-co-movement of tails and correlation, often in exaggerated form, and the claim
-that crises are dominated by dependence passes the first null but not the
-second.
+Stress scenarios can be designed and compared with one instrument. The
+Gaussian divergence prices any scenario in nats, which read as standard
+deviations on one factor, so committee scenarios, supervisory scenarios and
+observed years sit on one scale: the EBA 2025 adverse scenario is about as
+improbable as 2008 or 2022 were. The cheapest way to reach a given loss is a
+one-factor scenario that raises volatilities and correlations together;
+uniform dilation costs $N$ times more in deformation, and classical scenarios
+pay up to $3.7$ times the minimum. Real crises go the same way: within
+episodes the structural index absorbs about four fifths of the rise in scale,
+more than volatility clustering produces, mostly through the market factor.
+That regularity is largely mechanical, and this is what makes it usable: it
+turns into a coherence check that any scenario can pass or fail.
 
-For stress testing, the same divergence prices scenarios in a unit that reads
-in standard deviations. The cheapest way to reach a severity is a one-factor
-scenario; uniform dilation costs $N$ times more in deformation, and classical
-scenarios pay up to $3.7$ times the minimum. Scale and coupling are priced
-in the same unit: for small losses a correlation shock is two to seven times
-cheaper per nat than a volatility shock, but it hits a ceiling, and the
-cheapest scenario raises both almost one for one. In observed episodes, too,
-the rise in scale is largely matched by a rise in coupling and fat tails, more
-than volatility clustering alone produces. The EBA 2025 adverse scenario
-costs as much as 2008 or 2022. Two extensions are natural: a
-broad survivorship-free panel of individual stocks, and a dynamic-correlation
-null fitted to calm periods only, which would ask whether crisis coupling
-exceeds what ordinary correlation dynamics produce.
+The evidence behind the tool was held to a placebo standard: against a
+dynamics-free null, a volatility-preserving null and a within-year
+comparison, on three markets, coupling under stress holds up, while the
+jumps, slow decays, fattening tails and tail--correlation co-movement of
+entropy indicators are reproduced by a resampled world without dynamics.
+
+\paragraph{Research axes.} The limits of section~\ref{sec:limits} point to
+seven extensions.
+\begin{enumerate}
+\item \emph{Pricing fat tails.} Replace the Gaussian reference by a
+Student-$t$ or a skewed copula, so that a scenario's cost has a scale, a
+coupling and a shape term, as crises do.
+\item \emph{Multi-factor scenarios.} Generalise the minimal lift to several
+portfolios at once (a whole banking book) and to sector factors; the excess
+that survives on industries after removing the market factor hints at
+contagion between sector clusters.
+\item \emph{Paths.} Price multi-period scenarios by the relative entropy of
+the path, and match the relaxation profile of observed episodes rather than
+a single horizon.
+\item \emph{An audit corpus.} Price the EBA, Federal Reserve, Bank of England
+and ECB scenarios of every year against one reference, to track how severity
+and coherence drift over time; this requires supervisors to publish stressed
+volatilities and correlations, not only mean paths.
+\item \emph{Nats in calendar time.} Calibrate the scale to return periods
+with extreme-value methods on rolling divergences, so that a radius can be
+stated as a once-in-$n$-years event.
+\item \emph{Settling the coherence band.} Run the factor-residual test at
+999 draws, on a broad survivorship-free panel of individual stocks and on
+euro-area episodes, and add a dynamic-correlation null fitted to calm
+periods only.
+\item \emph{Choosing the severity.} Combine the scale with welfare models of
+scenario severity such as \citet{fischer2024}, which take severity as given:
+one supplies the cost in nats, the other its value.
+\end{enumerate}
 
 % =========================================================================
 \appendix
@@ -968,6 +1089,7 @@ $(y-f_1)^2-[(y-f_2)^2-(f_1-f_2)^2]$, with $f_1$ the volatility-only forecast.
 % ------------------------------------------------------------- tables
 \input{tables/tables}
 \input{tables/tab_conservation}
+\input{tables/tab_scorecard}
 
 % ------------------------------------------------------------- figures
 \begin{figure}[p]
