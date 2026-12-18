@@ -1,0 +1,20 @@
+\begin{table}[p]\centering\footnotesize
+\caption{Stress tests systématiques : Breuer et ses coauteurs et cet article}\label{tab:breuer}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.37\linewidth}p{0.37\linewidth}@{}}\toprule
+& Breuer et ses coauteurs & Cet article \\\midrule
+Plausibilité & Distance de Mahalanobis d'un scénario ponctuel (2009) ; entropie relative d'une loi de scénario à la loi de référence (2013, 2016, 2020) & Entropie relative en nats à une référence gaussienne, lue comme $\sqrt{2\eta}$ écarts-types sur un facteur \\[2pt]
+Question & Pire perte espérée dans un rayon donné & Scénario le moins improbable pour une perte donnée (relèvement minimal) ; coût, efficacité et cohérence d'un scénario donné. Duale de la leur (proposition~\ref{prop:dual}) \\[2pt]
+Objet & Point (2009) ; toute loi, résolue par une inclinaison exponentielle (2013) & Lois gaussiennes : déplacement de moyenne et déformation de covariance \\[2pt]
+Covariance et corrélations & Non stressées pour un portefeuille linéaire : le pire cas déplace la moyenne selon $\Sigma_0x$ & Chiffrées : coût de déformation, relèvement minimal de rang un, séparation échelle--corrélation, taux de change entre les deux canaux \\[2pt]
+Queues épaisses, non-linéarité, crédit & Couverts : toute loi de référence, tout gain, modèles de crédit à seuil ; pire cas possiblement infini sous queues épaisses (2016) & Non couverts : référence gaussienne, portefeuilles linéaires, risque de marché seul (section~\ref{sec:limits}) \\[2pt]
+Dimension & Rayon fixé en unités de Mahalanobis ou d'entropie, non par un niveau de probabilité (2008) & Même choix : des nats, comparables entre variables et horizons \\[2pt]
+Calibrage du rayon & L'entropie du scénario prudentiel lui-même (2020) & Un tableau de bord de scénarios et d'années observées sur une même référence (tableau~\ref{tab:scorecard}) \\[2pt]
+Faits de crise & Aucun requis : la plausibilité est axiomatique & Couplage sous stress testé par placebo ; bande de cohérence de $\Delta\JJ/\Delta\sum_i\log\sigma_i$ dans les épisodes \\[2pt]
+Application ABE & 2016, volet crédit (crédits immobiliers espagnols et italiens, 23 banques), $0{,}0586$~nat du scénario central ; un scénario aussi plausible perd environ $6$ fois plus & 2025, volet marché (actions, taux, changes), $10{,}5$~nats de l'historique 2004--2024 ; pires cas aussi plausibles au tableau~\ref{tab:ebawc} \\
+\bottomrule\end{tabular}
+\par\medskip\begin{minipage}{0.95\linewidth}\footnotesize
+Breuer et ses coauteurs : \citet{breuer2008}, \citet{breuer2009}, \citet{breuer2013}, \citet{breuer2016} et \citet{breuer2020}.
+Les chiffres de l'ABE 2016 viennent du tableau~1 de \citet{breuer2020} : gain total espéré de 1~346,4~milliards d'euros
+dans le scénario central, 1~344,5 dans le scénario adverse de l'ABE et 1~334,9 dans le pire cas.
+\end{minipage}
+\end{table}

@@ -34,6 +34,7 @@
 \newcommand{\E}{\mathbb{E}}
 
 \input{numbers}
+\input{eba_worst_case_numbers}
 
 \begin{document}
 
@@ -198,11 +199,29 @@ which preserves volatility dynamics, and require a result to pass both),
 with the finite-sample bias of sample coupling (Proposition~\ref{prop:bias})
 and the size and power of the test; and the empirical fact that markets
 couple under stress beyond volatility, estimation mechanics and secular
-trends, on three markets, where the absorption ratio fails. Following
-\citet{breuer2009,breuer2013} and \citet{glasserman2014}, we measure
-plausibility by a divergence; what is new is that the same divergence
-measures what crises do, so the design rule and the coherence band rest on
-tested evidence rather than judgement.
+trends, on three markets, where the absorption ratio fails.
+
+\paragraph{Relation to systematic stress testing.} The closest work is the
+programme of Thomas Breuer and coauthors
+\citep{breuer2008,breuer2009,breuer2013,breuer2016,breuer2020}, which made
+plausibility a number: the Mahalanobis distance of a scenario, then the
+relative entropy of a scenario law, and a systematic search for the worst
+loss within a plausibility ball. We take their unit and their ball, and
+section~\ref{sec:breuer} sets the two side by side
+(Table~\ref{tab:breuer}). Three things differ. First, the question: they fix
+the plausibility and search for the worst loss; we also fix the loss and
+search for the least improbable scenario, and we price scenarios already
+written. The two problems are dual, and for a linear book the ratio of their
+answers is the efficiency of step~2 (Proposition~\ref{prop:dual}). Second,
+the object: in their worst case for a linear book under a Gaussian reference
+only the mean moves, whereas we price the \emph{deformation} of the
+covariance and show how to split it between volatilities and correlations.
+Third, evidence: their plausibility rests on axioms, ours is also used to
+measure what real crises do, so the design rule and the coherence band rest
+on placebo-tested evidence rather than judgement. Following
+\citet{breuer2020}, who find that a credit scenario as plausible as the EBA
+2016 one loses about six times more, we run the same exercise on the market
+leg of the EBA 2025 scenario.
 
 \paragraph{Related literature.} Entropy has been used to bound pricing
 kernels \citep{stutzer1996,backus2014} and to measure predictability
@@ -219,7 +238,7 @@ indicators include \citet{kritzman2011}, \citet{billio2012},
 Finite-sample properties of the log-determinant of sample covariance matrices
 go back to \citet{bartlett1950}; \citet{cai2015} study differential-entropy
 estimation in high dimension. Plausibility constraints for stress scenarios
-are developed by \citet{breuer2009}, \citet{breuer2013},
+are developed by Breuer and coauthors (section~\ref{sec:breuer}),
 \citet{glasserman2014} and \citet{glasserman2015}; the
 Kullback--Leibler ball is also the model-uncertainty set of
 \citet{hansen2008}.
@@ -723,6 +742,75 @@ high-beta assets and raises correlations among them. It is what the
 empirical section says crises do. Uniform dilation of all volatilities, the
 usual default, is the opposite: it deforms every eigendirection equally.
 
+\subsection{Relation to systematic stress tests}
+\label{sec:breuer}
+
+The divergence used here as a plausibility scale was introduced into stress
+testing by Thomas Breuer and coauthors, and the tool is best read as an
+extension of their programme. We summarise it in five steps and set it
+against this paper in Table~\ref{tab:breuer}.
+
+\emph{Point scenarios} \citep{breuer2009}. A scenario is a vector of
+risk-factor moves; its plausibility is its Mahalanobis distance from the
+expected moves, and a stress test searches the ellipsoid of a given radius
+for the worst loss. A good scenario is plausible, severe and useful, in the
+sense that it suggests a risk-reducing action. \emph{Dimension}
+\citep{breuer2008}. If the ellipsoid is set by a probability level, adding
+risk factors that the portfolio does not hold raises the maximum loss; fixing
+the Mahalanobis radius instead removes this artefact, and the worst expected
+loss over scenario laws within a relative-entropy radius is also invariant to
+the choice of coordinates. \emph{Scenario laws} \citep{breuer2013}. A
+scenario becomes a probability law $Q$, its plausibility the relative entropy
+$\KL{Q}{p_0}$ from the reference law, and the stress test the problem
+$\inf\{\E_Q[X]:\KL{Q}{p_0}\le k\}$ for the portfolio payoff $X$. The solution
+is an exponential tilt of $p_0$ by $X$, and the negative of the optimal value
+is a coherent risk measure. \emph{Model risk} \citep{breuer2016}. The same
+ball measures distribution model risk; when $X$ has no exponential moments
+under $p_0$, as with heavy tails, the worst case can be infinite whatever
+the radius. \emph{Supervisory scenarios} \citep{breuer2020}. The EBA 2016 stress
+and baseline default probabilities of 23 banks' Spanish and Italian mortgage
+exposures, mapped to two house-price drivers, are $0.0586$~nats apart; the
+worst scenario within that radius cuts the expected payoff by
+EUR~11.4~billion against EUR~1.9~billion in the EBA scenario, so the
+official scenario leaves out equally plausible ones that lose about six
+times more.
+
+The two approaches ask dual questions about the same ball, and for a linear
+book their answers are linked exactly.
+
+\begin{proposition}[Worst case and minimal cost]
+\label{prop:dual}
+Let $p_0=\mathcal N(\mu_0,\Sigma_0)$, let a book have payoff $x^\top r$ and
+$s^2=x^\top\Sigma_0x$. (a) Over all laws $Q$, Gaussian or not, with
+$\KL{Q}{p_0}\le\eta$, the smallest expected payoff is
+$x^\top\mu_0-\sqrt{2\eta}\,s$, attained by
+$\mathcal N(\mu_0-\sqrt{2\eta}\,\Sigma_0x/s,\Sigma_0)$. (b) A mean-shift
+scenario $\mathcal N(\mu_0+\Delta,\Sigma_0)$ of cost
+$\eta=\tfrac12\Delta^\top\Sigma_0^{-1}\Delta$ produces the expected loss
+$L=-x^\top\Delta\le L^*=\sqrt{2\eta}\,s$. Its efficiency in the sense of
+step~2, the cost of the cheapest scenario with the same loss divided by
+$\eta$, equals $(L/L^*)^2$, the squared cosine between $\Delta$ and
+$-\Sigma_0x$ in the metric $\Sigma_0^{-1}$. (c) The scenario is the worst
+case for the book $x$ if and only if $x$ is proportional to
+$-\Sigma_0^{-1}\Delta$.
+\end{proposition}
+
+Part (a) is the result of \citet{breuer2013} specialised to a Gaussian
+reference and a linear book: the tilt only moves the mean, along
+$\Sigma_0x$, which is the location part of our minimal lift
+\eqref{eq:lift} and the worst point scenario of \citet{breuer2009}. For
+these books, therefore, restricting scenarios to Gaussian laws costs nothing
+in the worst-case problem. Parts (b) and (c) turn their search into an
+audit: the loss a scenario leaves on the table is $L^*/L=1/\sqrt{e}$ for an
+efficiency $e$, and every mean-shift scenario is the worst case for exactly
+one book, the book it is implicitly designed against. What the
+Breuer--Csisz\'ar worst case cannot produce for a linear book is a change of
+covariance; the deformation cost, the minimal lift and the
+scale--correlation split (section~\ref{sec:scalestruct}) price exactly that,
+and the coherence check ties it to tested crisis evidence. Conversely, their
+framework covers non-Gaussian references, non-linear payoffs and credit
+portfolios, which ours does not (section~\ref{sec:limits}).
+
 \subsection{Auditing scenarios}
 
 Table~\ref{tab:classical} prices three classical scenarios on the stock panel:
@@ -754,6 +842,29 @@ severity choice: with a 2008--2012 crisis covariance the cost falls to
 $8.4$~nats. These figures are an illustration of the audit, not a
 calibration: the shocks are annual-average deviations and the reference is
 Gaussian, which overstates costs in the tails.
+
+\emph{As plausible, how much worse?} We repeat the exercise of
+\citet{breuer2020} on this market leg (Table~\ref{tab:ebawc}). Fix the
+radius at the scenario's own cost, $\ebaWcEta$~nats, and search all laws in
+that ball for the worst expected loss of a given book
+(Proposition~\ref{prop:dual}). Books are linear in log price changes and in
+yields, with ten-year bonds of modified duration $8.5$. For an
+equally weighted equity book the EBA scenario loses $\ebaWcEqLossEba$ log
+points against $\ebaWcEqLossWc$ in the worst case, a ratio of
+$\ebaWcEqRatio$ (efficiency $\ebaWcEqEff$); for a bond book the ratio is
+$\ebaWcBdRatio$ (efficiency $\ebaWcBdEff$), and for a 30/70 equity--bond
+book $\ebaWcMxRatio$ (efficiency $\ebaWcMxEff$). The worst case for the
+bond book moves yields by $\ebaWcBdRtMove$~bp and equities by
+$\ebaWcBdEqMove\%$; for the mixed book, by $\ebaWcMxRtMove$~bp and
+$\ebaWcMxEqMove\%$. By Proposition~\ref{prop:dual}(c) the scenario is the
+worst case for one book only, whose gross exposure is $\ebaWcImpliedEqShare\%$
+in equities. With the 2008--2012 covariance ($\ebaWcCrisisEta$~nats) the
+bond and mixed ratios are $\ebaWcCrisisBdRatio$ and $\ebaWcCrisisMxRatio$.
+Two differences with \citet{breuer2020} matter for reading these numbers:
+they price the credit leg against the EBA baseline, we price the market leg
+against twenty years of history, which is why their scenario costs
+$0.06$~nats and ours $10.5$; and their loss is a system-wide expected loss,
+ours that of a stylised book.
 
 \subsection{Composing a scenario}
 
@@ -904,7 +1015,8 @@ correlations.
 The tool is a plausibility filter, not a model of crises. (i)~\emph{Fat
 tails are not priced}: every cost uses a Gaussian reference, which overstates
 the cost of tail moves, while shape carries half of the rise of $\JJ$ in the
-largest episodes. (ii)~\emph{No calendar probabilities}: nats rank scenarios
+largest episodes; with a heavy-tailed reference the worst case within any
+radius can be infinite \citep{breuer2016}, so the fix is not immediate. (ii)~\emph{No calendar probabilities}: nats rank scenarios
 but do not convert into return periods; a calibration on the market's 21-day
 information flow (online appendix) is too mild by a factor close to two.
 (iii)~\emph{One period, linear books}: paths, options and other non-linear
@@ -950,7 +1062,9 @@ seven extensions.
 \begin{enumerate}
 \item \emph{Pricing fat tails.} Replace the Gaussian reference by a
 Student-$t$ or a skewed copula, so that a scenario's cost has a scale, a
-coupling and a shape term, as crises do.
+coupling and a shape term, as crises do; the exponential tilts of
+\citet{breuer2013} give the worst cases, provided losses keep exponential
+moments.
 \item \emph{Multi-factor scenarios.} Generalise the minimal lift to several
 portfolios at once (a whole banking book) and to sector factors; the excess
 that survives on industries after removing the market factor hints at
@@ -1014,6 +1128,21 @@ $w^\top\beta=1$, so the portfolio mean and variance are as required. In
 \Sigma_0^{-1}\beta=u^2$; $\mathrm{tr}(\Sigma_0^{-1}\Sigma_1)=N+v^2-1$; and by the
 matrix determinant lemma $\det(\Sigma_0^{-1}\Sigma_1)=v^2$. Hence the
 divergence is $g(u,v)$.
+
+\paragraph{Proposition~\ref{prop:dual}.} (a) By the Donsker--Varadhan
+variational formula, for every $\theta>0$ and every $Q$,
+$\E_Q[-\theta x^\top r]\le\log\E_{p_0}[e^{-\theta x^\top r}]+\KL{Q}{p_0}
+=-\theta x^\top\mu_0+\tfrac12\theta^2s^2+\KL{Q}{p_0}$. With
+$\KL{Q}{p_0}\le\eta$ and $\theta=\sqrt{2\eta}/s$ this gives
+$\E_Q[x^\top r]\ge x^\top\mu_0-\sqrt{2\eta}\,s$. The tilt
+$dQ/dp_0\propto e^{-\theta x^\top r}$ is $\mathcal N(\mu_0-\theta\Sigma_0x,
+\Sigma_0)$, whose divergence is $\tfrac12\theta^2s^2=\eta$ and whose expected
+payoff attains the bound. (b) By Cauchy--Schwarz in the inner product
+$\langle a,b\rangle=a^\top\Sigma_0^{-1}b$,
+$L=\langle\Delta,-\Sigma_0x\rangle\le\sqrt{2\eta}\,s$. The cheapest scenario
+with loss $L$ is, by Proposition~\ref{prop:lift} with $u=-L/s$ and $v=1$, of
+cost $L^2/(2s^2)$; dividing by $\eta$ gives $(L/L^*)^2$. (c) Equality in
+Cauchy--Schwarz holds iff $\Delta$ is a positive multiple of $-\Sigma_0x$.
 
 \paragraph{Corollary~\ref{cor:uniform}.} All eigenvalues of
 $\Sigma_0^{-1}\Sigma_1$ equal $v^2$; apply \eqref{eq:klgauss}.
@@ -1088,8 +1217,10 @@ $(y-f_1)^2-[(y-f_2)^2-(f_1-f_2)^2]$, with $f_1$ the volatility-only forecast.
 
 % ------------------------------------------------------------- tables
 \input{tables/tables}
+\input{tables/tab_ebawc}
 \input{tables/tab_conservation}
 \input{tables/tab_scorecard}
+\input{tables/tab_breuer}
 
 % ------------------------------------------------------------- figures
 \begin{figure}[p]

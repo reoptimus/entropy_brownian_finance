@@ -40,6 +40,7 @@ mkdir -p paper/tables && cp ../data/results/*.csv paper/tables/
 | Table 6 (forecasts, DM and Clark–West) | `python scripts/h7_horizons.py config/sp500.yaml config/default.yaml` | `*_h7_horizons.csv` | ~10 min |
 | Table 7 (classical scenarios) | `python -m src.run_empirical --config config/sp500.yaml` | `outputs/sp500/tables/` (copied to `paper/tables/sp500_classical_comparison.csv`) | ~5 min |
 | Table 8 (EBA) | `python scripts/eba_nats.py <unzipped euro panel>` | `eba_nats.csv` | 1 min |
+| Table 9 (EBA worst cases at equal plausibility, Breuer–Summer exercise) | `python -m scripts.eba_worst_case <unzipped euro panel>` | `eba_worst_case.csv`, `paper/jfec/eba_worst_case_numbers.tex`, `paper/jfec/francais/eba_worst_case_numbers_fr.tex` | seconds |
 | Section 7.6, Figure 3 (scale versus structure, exchange rate) | `python -m scripts.scale_structure` | `scale_structure_items.csv`, `scale_structure_exchange.csv`, `paper/jfec/figures/fig_scale_structure{,_fr}.png` | 1 min |
 | Table 9 (entropy conservation in episodes) | `python -m scripts.conservation_null` (resumable; 999 draws, k-NN check, robustness), then `python -m scripts.conservation_table` | `paper/tables/conservation/`, `tab_conservation{,_fr}.tex` | ~10 h on 4 cores (run on the author's PC) |
 | Section 7.6, market-factor pilot (20 draws) | `python -m scripts.factor_null --n-rep 20 --stage main` (+ PC1 variant) | `paper/tables/factor_pilot/` | ~1 h on 4 cores |
