@@ -1,0 +1,18 @@
+\begin{table}[p]\centering\small
+\caption{As plausible as the EBA 2025 adverse scenario: worst cases for three books}\label{tab:ebawc}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Book & EBA loss & Worst-case loss & Ratio & Efficiency \\\midrule
+Equities, equal weights & $\ebaWcEqLossEba$ & $\ebaWcEqLossWc$ & $\ebaWcEqRatio$ & $\ebaWcEqEff$ \\
+Ten-year bonds, half AAA, half all ratings & $\ebaWcBdLossEba$ & $\ebaWcBdLossWc$ & $\ebaWcBdRatio$ & $\ebaWcBdEff$ \\
+Mixed, 30\% equities, 70\% bonds & $\ebaWcMxLossEba$ & $\ebaWcMxLossWc$ & $\ebaWcMxRatio$ & $\ebaWcMxEff$ \\\midrule
+Implied book ($\propto-\Sigma_0^{-1}\Delta$), equity share $\ebaWcImpliedEqShare\%$ & & & $1$ & $1$ \\
+2008--2012 covariance: bonds / mixed & & & $\ebaWcCrisisBdRatio$ / $\ebaWcCrisisMxRatio$ & \\
+\bottomrule\end{tabular}
+\par\medskip\begin{minipage}{0.95\linewidth}\footnotesize
+Radius: the EBA scenario's own cost, $\ebaWcEta$~nats (2004--2024 covariance; $\ebaWcCrisisEta$ with 2008--2012). Losses in
+percent of the book, linear in log price changes and in yield changes (modified duration $8.5$). Worst case over all laws
+within the radius (Proposition~\ref{prop:dual}(a)); ratio $=$ worst-case loss / EBA loss $=1/\sqrt{\text{efficiency}}$. The
+implied book is the one for which the scenario is itself the worst case; its equity share is its gross exposure in equities.
+Computed with \texttt{scripts/eba\_worst\_case.py} on the euro-area panel.
+\end{minipage}
+\end{table}
