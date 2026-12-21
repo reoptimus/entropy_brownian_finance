@@ -1,0 +1,18 @@
+\begin{table}[p]\centering\small
+\caption{Aussi plausibles que le scénario adverse 2025 de l'ABE : pires cas pour trois portefeuilles}\label{tab:ebawc}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Portefeuille & Perte ABE & Perte pire cas & Rapport & Efficacité \\\midrule
+Actions, équipondérées & $\ebaWcEqLossEba$ & $\ebaWcEqLossWc$ & $\ebaWcEqRatio$ & $\ebaWcEqEff$ \\
+Obligations à dix ans, moitié AAA, moitié toutes notes & $\ebaWcBdLossEba$ & $\ebaWcBdLossWc$ & $\ebaWcBdRatio$ & $\ebaWcBdEff$ \\
+Mixte, 30\,\% actions, 70\,\% obligations & $\ebaWcMxLossEba$ & $\ebaWcMxLossWc$ & $\ebaWcMxRatio$ & $\ebaWcMxEff$ \\\midrule
+Portefeuille implicite ($\propto-\Sigma_0^{-1}\Delta$), part actions $\ebaWcImpliedEqShare\,\%$ & & & $1$ & $1$ \\
+Covariance 2008--2012 : obligations / mixte & & & $\ebaWcCrisisBdRatio$ / $\ebaWcCrisisMxRatio$ & \\
+\bottomrule\end{tabular}
+\par\medskip\begin{minipage}{0.95\linewidth}\footnotesize
+Rayon : le coût du scénario de l'ABE lui-même, $\ebaWcEta$~nats (covariance 2004--2024 ; $\ebaWcCrisisEta$ avec 2008--2012).
+Pertes en pourcentage du portefeuille, linéaires en variations de log-prix et de taux (duration modifiée $8{,}5$). Pire cas sur
+toutes les lois du rayon (proposition~\ref{prop:dual}(a)) ; rapport $=$ perte pire cas / perte ABE $=1/\sqrt{\text{efficacité}}$.
+Le portefeuille implicite est celui pour lequel le scénario est lui-même le pire cas ; sa part actions est son exposition brute
+en actions. Calculé avec \texttt{scripts/eba\_worst\_case.py} sur le panel de la zone euro.
+\end{minipage}
+\end{table}

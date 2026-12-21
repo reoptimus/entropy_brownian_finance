@@ -30,6 +30,7 @@
 \newcommand{\E}{\mathbb{E}}
 
 \input{numbers_fr}
+\input{eba_worst_case_numbers_fr}
 
 \begin{document}
 
@@ -211,11 +212,29 @@ couplage empirique (proposition~\ref{prop:bias}) ainsi que la taille et la
 puissance du test ; et le fait empirique que les marchés se couplent sous
 stress au-delà de la volatilité, de la mécanique d'estimation et des
 tendances séculaires, sur trois marchés, là où le ratio d'absorption échoue.
-À la suite de \citet{breuer2009,breuer2013} et \citet{glasserman2014}, nous
-mesurons la plausibilité par une divergence ; la nouveauté est que la même
-divergence mesure ce que font les crises, si bien que la règle de conception
-et la bande de cohérence reposent sur des preuves testées plutôt que sur le
-jugement.
+
+\paragraph{Lien avec les stress tests systématiques.} Le travail le plus
+proche est le programme de Thomas Breuer et de ses coauteurs
+\citep{breuer2008,breuer2009,breuer2013,breuer2016,breuer2020}, qui a fait de
+la plausibilité un nombre : la distance de Mahalanobis d'un scénario, puis
+l'entropie relative d'une loi de scénario, et une recherche systématique de
+la pire perte dans une boule de plausibilité. Nous reprenons leur unité et
+leur boule, et la section~\ref{sec:breuer} met les deux approches côte à côte
+(tableau~\ref{tab:breuer}). Trois choses diffèrent. D'abord la question :
+ils fixent la plausibilité et cherchent la pire perte ; nous fixons aussi la
+perte et cherchons le scénario le moins improbable, et nous chiffrons des
+scénarios déjà écrits. Les deux problèmes sont duaux et, pour un portefeuille
+linéaire, le rapport de leurs réponses est l'efficacité de l'étape~2
+(proposition~\ref{prop:dual}). Ensuite l'objet : dans leur pire cas pour un
+portefeuille linéaire sous référence gaussienne, seule la moyenne bouge,
+alors que nous chiffrons la \emph{déformation} de la covariance et la
+répartissons entre volatilités et corrélations. Enfin les preuves : leur
+plausibilité repose sur des axiomes, la nôtre sert aussi à mesurer ce que
+font les crises réelles, si bien que la règle de conception et la bande de
+cohérence reposent sur des preuves testées par placebo plutôt que sur le
+jugement. À la suite de \citet{breuer2020}, qui trouvent qu'un scénario de
+crédit aussi plausible que celui de l'ABE 2016 perd environ six fois plus,
+nous refaisons l'exercice sur le volet marché du scénario de l'ABE 2025.
 
 \paragraph{Littérature.} L'entropie a servi à borner les noyaux
 d'évaluation \citep{stutzer1996,backus2014} et à mesurer la prévisibilité
@@ -233,8 +252,8 @@ face aux grandeurs macroéconomiques. Les propriétés à distance finie du
 log-déterminant des matrices de covariance empiriques remontent à
 \citet{bartlett1950} ; \citet{cai2015} étudient l'estimation de l'entropie
 différentielle en grande dimension. Les contraintes de plausibilité des
-scénarios sont développées par \citet{breuer2009}, \citet{breuer2013},
-\citet{glasserman2014} et \citet{glasserman2015} ; la boule de
+scénarios sont développées par Breuer et ses coauteurs
+(section~\ref{sec:breuer}), \citet{glasserman2014} et \citet{glasserman2015} ; la boule de
 Kullback--Leibler est aussi l'ensemble d'incertitude de modèle de
 \citet{hansen2008}.
 La sévérité qu'un scénario devrait avoir est une autre question : dans le
@@ -783,6 +802,79 @@ eux. C'est ce que la partie empirique dit des crises. La dilatation uniforme
 de toutes les volatilités, choix habituel par défaut, en est l'opposé : elle
 déforme toutes les directions propres de la même façon.
 
+\subsection{Lien avec les stress tests systématiques}
+\label{sec:breuer}
+
+La divergence utilisée ici comme échelle de plausibilité a été introduite
+dans les stress tests par Thomas Breuer et ses coauteurs, et l'outil se lit
+au mieux comme un prolongement de leur programme. Nous le résumons en cinq
+étapes et le confrontons à cet article dans le tableau~\ref{tab:breuer}.
+
+\emph{Scénarios ponctuels} \citep{breuer2009}. Un scénario est un vecteur de
+mouvements des facteurs de risque ; sa plausibilité est sa distance de
+Mahalanobis aux mouvements attendus, et un stress test cherche la pire perte
+dans l'ellipsoïde d'un rayon donné. Un bon scénario est plausible, sévère et
+utile, au sens où il suggère une action de réduction du risque.
+\emph{Dimension} \citep{breuer2008}. Si l'ellipsoïde est fixé par un niveau
+de probabilité, ajouter des facteurs que le portefeuille ne détient pas
+augmente la perte maximale ; fixer le rayon de Mahalanobis supprime cet
+artefact, et la pire perte espérée sur les lois de scénario d'un rayon
+d'entropie relative donné ne dépend pas non plus du système de coordonnées.
+\emph{Lois de scénario} \citep{breuer2013}. Un scénario devient une loi de
+probabilité $Q$, sa plausibilité l'entropie relative $\KL{Q}{p_0}$ à la loi de
+référence, et le stress test le problème
+$\inf\{\E_Q[X]:\KL{Q}{p_0}\le k\}$ pour le gain $X$ du portefeuille. La
+solution est une inclinaison exponentielle de $p_0$ par $X$, et l'opposé de
+la valeur optimale est une mesure de risque cohérente. \emph{Risque de
+modèle} \citep{breuer2016}. La même boule mesure le risque de modèle de
+distribution ; si $X$ n'a pas de moments exponentiels sous $p_0$, comme avec
+des queues épaisses, le pire cas peut être infini quel que soit le rayon.
+\emph{Scénarios prudentiels} \citep{breuer2020}. Les probabilités de défaut
+du scénario adverse et du scénario central de l'ABE 2016 sur les crédits
+immobiliers espagnols et italiens de 23 banques, rapportées à deux facteurs
+de prix immobiliers, sont distantes de $0{,}0586$~nat ; le pire scénario dans
+ce rayon réduit le gain espéré de 11,4~milliards d'euros contre 1,9~milliard
+dans le scénario de l'ABE : le scénario officiel laisse de côté des scénarios
+aussi plausibles qui perdent environ six fois plus.
+
+Les deux approches posent des questions duales sur la même boule et, pour un
+portefeuille linéaire, leurs réponses sont liées exactement.
+
+\begin{proposition}[Pire cas et coût minimal]
+\label{prop:dual}
+Soit $p_0=\mathcal N(\mu_0,\Sigma_0)$, un portefeuille de gain $x^\top r$ et
+$s^2=x^\top\Sigma_0x$. (a) Sur toutes les lois $Q$, gaussiennes ou non,
+telles que $\KL{Q}{p_0}\le\eta$, le plus petit gain espéré vaut
+$x^\top\mu_0-\sqrt{2\eta}\,s$, atteint par
+$\mathcal N(\mu_0-\sqrt{2\eta}\,\Sigma_0x/s,\Sigma_0)$. (b) Un scénario de
+déplacement de moyenne $\mathcal N(\mu_0+\Delta,\Sigma_0)$ de coût
+$\eta=\tfrac12\Delta^\top\Sigma_0^{-1}\Delta$ produit la perte espérée
+$L=-x^\top\Delta\le L^*=\sqrt{2\eta}\,s$. Son efficacité au sens de
+l'étape~2, coût du scénario le moins cher de même perte divisé par $\eta$,
+vaut $(L/L^*)^2$, le carré du cosinus entre $\Delta$ et $-\Sigma_0x$ dans la
+métrique $\Sigma_0^{-1}$. (c) Le scénario est le pire cas pour le
+portefeuille $x$ si et seulement si $x$ est proportionnel à
+$-\Sigma_0^{-1}\Delta$.
+\end{proposition}
+
+Le point (a) est le résultat de \citet{breuer2013} pour une référence
+gaussienne et un portefeuille linéaire : l'inclinaison ne déplace que la
+moyenne, selon $\Sigma_0x$, ce qui est la partie de position de notre
+relèvement minimal \eqref{eq:lift} et le pire scénario ponctuel de
+\citet{breuer2009}. Pour ces portefeuilles, se restreindre aux lois
+gaussiennes ne coûte donc rien dans le problème du pire cas. Les points (b)
+et (c) transforment leur recherche en audit : la perte qu'un scénario laisse
+de côté vaut $L^*/L=1/\sqrt{e}$ pour une efficacité $e$, et tout scénario de
+déplacement de moyenne est le pire cas pour un seul portefeuille, celui
+contre lequel il est implicitement conçu. Ce que le pire cas de
+Breuer--Csisz\'ar ne peut pas produire pour un portefeuille linéaire, c'est
+un changement de covariance ; le coût de déformation, le relèvement minimal
+et la séparation échelle--corrélation (section~\ref{sec:scalestruct})
+chiffrent exactement cela, et le contrôle de cohérence le relie à des faits
+de crise testés. À l'inverse, leur cadre couvre les références non
+gaussiennes, les gains non linéaires et les portefeuilles de crédit, ce que
+le nôtre ne fait pas (section~\ref{sec:limits}).
+
 \subsection{Auditer des scénarios}
 
 Le tableau~\ref{tab:classical} chiffre trois scénarios classiques sur le
@@ -816,6 +908,31 @@ de sévérité : avec une covariance de crise (2008--2012), le coût tombe à
 $8{,}4$~nats. Ces chiffres illustrent l'audit et ne sont pas une calibration :
 les chocs sont des écarts de moyennes annuelles et la référence est
 gaussienne, ce qui surestime les coûts dans les queues.
+
+\emph{Aussi plausible, combien pire ?} Nous refaisons l'exercice de
+\citet{breuer2020} sur ce volet marché (tableau~\ref{tab:ebawc}). On fixe le
+rayon au coût du scénario lui-même, $\ebaWcEta$~nats, et on cherche parmi
+toutes les lois de cette boule la pire perte espérée d'un portefeuille donné
+(proposition~\ref{prop:dual}). Les portefeuilles sont linéaires en variations
+de log-prix et de taux, avec des obligations à dix ans de duration modifiée
+$8{,}5$. Pour un portefeuille d'actions équipondéré, le scénario de l'ABE perd
+$\ebaWcEqLossEba$ points de log contre $\ebaWcEqLossWc$ dans le pire cas, soit
+un rapport de $\ebaWcEqRatio$ (efficacité $\ebaWcEqEff$) ; pour un
+portefeuille obligataire le rapport vaut $\ebaWcBdRatio$ (efficacité
+$\ebaWcBdEff$), et pour un portefeuille 30/70 actions--obligations
+$\ebaWcMxRatio$ (efficacité $\ebaWcMxEff$). Le pire cas du portefeuille
+obligataire fait monter les taux de $\ebaWcBdRtMove$~pb et varier les actions
+de $\ebaWcBdEqMove\,\%$ ; pour le portefeuille mixte, de $\ebaWcMxRtMove$~pb et
+$\ebaWcMxEqMove\,\%$. D'après la proposition~\ref{prop:dual}(c), le scénario
+n'est le pire cas que d'un seul portefeuille, dont l'exposition brute est à
+$\ebaWcImpliedEqShare\,\%$ en actions. Avec la covariance 2008--2012
+($\ebaWcCrisisEta$~nats), les rapports obligataire et mixte valent
+$\ebaWcCrisisBdRatio$ et $\ebaWcCrisisMxRatio$. Deux différences avec
+\citet{breuer2020} comptent pour lire ces chiffres : ils chiffrent le volet
+crédit face au scénario central de l'ABE, nous le volet marché face à vingt
+ans d'historique, d'où un coût de $0{,}06$~nat pour leur scénario et de
+$10{,}5$ pour le nôtre ; et leur perte est une perte espérée de tout le
+système, la nôtre celle d'un portefeuille stylisé.
 
 \subsection{Composer un scénario}
 
@@ -975,7 +1092,9 @@ L'outil est un filtre de plausibilité, pas un modèle des crises.
 (i)~\emph{Les queues épaisses ne sont pas chiffrées} : tout coût utilise une
 référence gaussienne, qui surestime le coût des mouvements de queue, alors
 que la forme porte la moitié de la hausse de $\JJ$ dans les plus grands
-épisodes. (ii)~\emph{Pas de probabilités calendaires} : les nats classent
+épisodes ; avec une référence à queues épaisses, le pire cas peut être infini
+quel que soit le rayon \citep{breuer2016}, si bien que le remède n'est pas
+immédiat. (ii)~\emph{Pas de probabilités calendaires} : les nats classent
 les scénarios mais ne se convertissent pas en périodes de retour ; une
 calibration sur le flux d'information du marché à 21 jours (annexe en ligne)
 est trop douce d'un facteur proche de deux. (iii)~\emph{Une période,
@@ -1029,7 +1148,9 @@ ouvrent sept prolongements.
 \begin{enumerate}
 \item \emph{Chiffrer les queues épaisses.} Remplacer la référence gaussienne
 par une Student-$t$ ou une copule asymétrique, pour que le coût d'un
-scénario ait un terme d'échelle, de couplage et de forme, comme les crises.
+scénario ait un terme d'échelle, de couplage et de forme, comme les crises ;
+les inclinaisons exponentielles de \citet{breuer2013} donnent les pires cas,
+pourvu que les pertes gardent des moments exponentiels.
 \item \emph{Scénarios multifacteurs.} Étendre le relèvement minimal à
 plusieurs portefeuilles à la fois (tout un portefeuille bancaire) et aux
 facteurs sectoriels ; l'excès qui subsiste sur les secteurs une fois le
@@ -1100,6 +1221,22 @@ $\Delta^\top\Sigma_0^{-1}\Delta=u^2s_0^2\beta^\top\Sigma_0^{-1}\beta=u^2$ ;
 $\mathrm{tr}(\Sigma_0^{-1}\Sigma_1)=N+v^2-1$ ; et par le lemme du déterminant
 matriciel $\det(\Sigma_0^{-1}\Sigma_1)=v^2$. La divergence vaut donc
 $g(u,v)$.
+
+\paragraph{Proposition~\ref{prop:dual}.} (a) Par la formule variationnelle
+de Donsker--Varadhan, pour tout $\theta>0$ et toute $Q$,
+$\E_Q[-\theta x^\top r]\le\log\E_{p_0}[e^{-\theta x^\top r}]+\KL{Q}{p_0}
+=-\theta x^\top\mu_0+\tfrac12\theta^2s^2+\KL{Q}{p_0}$. Avec
+$\KL{Q}{p_0}\le\eta$ et $\theta=\sqrt{2\eta}/s$, on obtient
+$\E_Q[x^\top r]\ge x^\top\mu_0-\sqrt{2\eta}\,s$. L'inclinaison
+$dQ/dp_0\propto e^{-\theta x^\top r}$ est $\mathcal N(\mu_0-\theta\Sigma_0x,
+\Sigma_0)$, de divergence $\tfrac12\theta^2s^2=\eta$, et son gain espéré
+atteint la borne. (b) Par Cauchy--Schwarz pour le produit scalaire
+$\langle a,b\rangle=a^\top\Sigma_0^{-1}b$,
+$L=\langle\Delta,-\Sigma_0x\rangle\le\sqrt{2\eta}\,s$. Le scénario le moins
+cher de perte $L$ est, d'après la proposition~\ref{prop:lift} avec $u=-L/s$
+et $v=1$, de coût $L^2/(2s^2)$ ; en divisant par $\eta$ on obtient
+$(L/L^*)^2$. (c) L'égalité dans Cauchy--Schwarz a lieu si et seulement si
+$\Delta$ est un multiple positif de $-\Sigma_0x$.
 
 \paragraph{Corollaire~\ref{cor:uniform}.} Toutes les valeurs propres de
 $\Sigma_0^{-1}\Sigma_1$ valent $v^2$ ; on applique \eqref{eq:klgauss}.
@@ -1175,8 +1312,10 @@ seule volatilité.
 \end{doublespace}
 
 \input{../tables/tables_fr}
+\input{../tables/tab_ebawc_fr}
 \input{../tables/tab_conservation_fr}
 \input{../tables/tab_scorecard_fr}
+\input{../tables/tab_breuer_fr}
 
 \begin{figure}[p]
 \centering

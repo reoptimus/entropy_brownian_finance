@@ -1,0 +1,19 @@
+\begin{table}[p]\centering\footnotesize
+\caption{Systematic stress tests: Breuer and coauthors and this paper}\label{tab:breuer}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.37\linewidth}p{0.37\linewidth}@{}}\toprule
+& Breuer and coauthors & This paper \\\midrule
+Plausibility & Mahalanobis distance of a point scenario (2009); relative entropy of a scenario law from the reference law (2013, 2016, 2020) & Relative entropy in nats from a Gaussian reference, read as $\sqrt{2\eta}$ standard deviations on one factor \\[2pt]
+Question & Worst expected loss within a given radius & Least improbable scenario for a given loss (minimal lift); cost, efficiency and coherence of a given scenario. Dual to theirs (Proposition~\ref{prop:dual}) \\[2pt]
+Scenario object & Point (2009); any law, solved by an exponential tilt (2013) & Gaussian laws: mean shift and covariance deformation \\[2pt]
+Covariance and correlations & Not stressed for linear books: the worst case moves the mean along $\Sigma_0x$ & Priced: deformation cost, rank-one minimal lift, scale--correlation split, exchange rate between the two channels \\[2pt]
+Fat tails, non-linear books, credit & Covered: any reference law, any payoff, threshold credit models; worst case can be infinite under heavy tails (2016) & Not covered: Gaussian reference, linear books, market risk only (section~\ref{sec:limits}) \\[2pt]
+Dimension & Radius fixed in Mahalanobis or entropy units, not by a probability level (2008) & Same choice: nats, comparable across variables and horizons \\[2pt]
+Calibrating the radius & The supervisory scenario's own entropy (2020) & A scorecard of scenarios and observed years on one reference (Table~\ref{tab:scorecard}) \\[2pt]
+Evidence on crises & None needed: plausibility is axiomatic & Placebo-tested coupling under stress; coherence band of $\Delta\JJ/\Delta\sum_i\log\sigma_i$ in episodes \\[2pt]
+EBA application & 2016, credit leg (Spanish and Italian mortgages, 23 banks), $0.0586$~nats from the EBA baseline; an equally plausible scenario loses about $6\times$ more & 2025, market leg (equities, yields, FX), $10.5$~nats from 2004--2024 history; equally plausible worst cases in Table~\ref{tab:ebawc} \\
+\bottomrule\end{tabular}
+\par\medskip\begin{minipage}{0.95\linewidth}\footnotesize
+Breuer and coauthors: \citet{breuer2008}, \citet{breuer2009}, \citet{breuer2013}, \citet{breuer2016} and \citet{breuer2020}. The EBA figures for 2016 are from Table~1 of \citet{breuer2020}: expected total payoff
+EUR~1,346.4~bn under the baseline, 1,344.5~bn under the EBA stress and 1,334.9~bn in the worst case.
+\end{minipage}
+\end{table}
